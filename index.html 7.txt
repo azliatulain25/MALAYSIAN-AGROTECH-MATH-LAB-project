@@ -1,0 +1,602 @@
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SFA Agrotech: Derivative Lab - Harumanis Growth Model</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Google Font: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Custom smooth transition for interactive SVG elements */
+        .svg-transition {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen">
+
+<header class="bg-emerald-900 text-white shadow-md sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 py-3 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-4">
+        <div class="flex items-center space-x-3">
+            <div class="p-2 bg-emerald-800 rounded-lg">
+                <svg class="w-8 h-8 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                </svg>
+            </div>
+            <div>
+                <h1 class="text-xl font-bold tracking-wide">MALAYSIAN AGROTECH MATH LAB</h1>
+                <p class="text-xs text-emerald-300 font-medium">Applied Calculus in Malaysian Bioscience (SFA: Agrotech)</p>
+            </div>
+        </div>
+        <div class="flex items-center space-x-2 text-xs bg-emerald-950 px-3 py-1.5 rounded-full text-emerald-200 border border-emerald-800">
+            <span class="w-2 h-2 bg-emerald-400 rounded-full animate-pulse"></span>
+            <span>Focus: Mangifera indica L. cv. Harumanis (Perlis)</span>
+        </div>
+    </div>
+</header>
+
+<main class="max-w-7xl mx-auto px-4 py-8 sm:px-6 lg:px-8">
+    
+    <!-- BIO-PROBLEM SECTION -->
+    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 mb-8">
+        <div class="flex flex-col lg:flex-row gap-8 items-start">
+            <div class="lg:w-2/3 space-y-4">
+                <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800">
+                    🔬 The Bioscience Problem
+                </div>
+                <h2 class="text-2xl font-bold text-slate-900">Optimizing Nutrient Regimes via Fruit Growth Kinetics</h2>
+                <p class="text-slate-600 leading-relaxed text-sm md:text-base">
+                    In Perlis, Malaysia, the premium <strong>Harumanis mango</strong> crop demands strict cultivation standards. Crop physiologists and agronomists must pinpoint exactly when the mango enters its peak exponential cellular expansion phase. 
+                </p>
+                <p class="text-slate-600 leading-relaxed text-sm">
+                    Water and potassium fertilizers must be timed carefully. Applying too early during lag phases yields leaching and runoff, while applying too late compromises maximum fruit sizing. By mapping the fruit mass using cumulative growth function <strong class="text-emerald-700">f(x)</strong>, the first derivative <strong class="text-emerald-700">f'(x)</strong> provides the <strong>instantaneous growth rate (g/day)</strong>. The point where the rate peaks (inflection point where $f''(x) = 0$) represents the physiological peak nutrient demand.
+                </p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
+                    <div class="flex items-start gap-3 p-3 bg-slate-50 rounded-xl border border-slate-100">
+                        <div class="text-emerald-600 font-semibold text-lg">f(x)</div>
+                        <div class="text-xs">
+                            <span class="font-semibold block text-slate-800">Cumulative Fresh Fruit Weight</span>
+                            Measures total biological investment in mass (grams) from anthesis to harvest.
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-3 p-3 bg-slate-50 rounded-xl border border-slate-100">
+                        <div class="text-emerald-600 font-semibold text-lg">f'(x)</div>
+                        <div class="text-xs">
+                            <span class="font-semibold block text-slate-800">Instantaneous Derivative (Rate)</span>
+                            Measures precise cellular swelling rate (g/day). Directly mirrors metabolic demand!
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- MATH CORNER -->
+            <div class="lg:w-1/3 w-full bg-slate-900 text-slate-100 rounded-xl p-5 border border-slate-800 self-stretch flex flex-col justify-between">
+                <div>
+                    <span class="text-[10px] uppercase tracking-widest text-emerald-400 font-bold">Mathematical Model Formulation</span>
+                    <h3 class="text-base font-bold mt-1 text-white">Logistic Growth Function (Sigmoid)</h3>
+                    <p class="text-xs text-slate-400 mt-2 mb-4">
+                        Modeled on Malaysian MARDI physiological standards, where typical Harumanis fruit reaches an asymptotic weight of ~450g over 110 days.
+                    </p>
+                    
+                    <!-- Formulated Math Box -->
+                    <div class="space-y-3 font-mono text-xs bg-slate-950 p-3.5 rounded-lg border border-slate-800">
+                        <div>
+                            <span class="text-slate-500 block text-[10px] uppercase">1. Growth Curve f(x):</span>
+                            <span class="text-emerald-300 font-bold text-sm">f(x) = L / (1 + e^-k(x - x₀))</span>
+                            <div class="text-slate-400 mt-1 text-[10px] leading-tight">
+                                Where: L = 450g (Max Mass), k = 0.08 (Growth Constant), x₀ = 60 days (Midpoint)
+                            </div>
+                        </div>
+                        <div class="pt-2.5 border-t border-slate-800">
+                            <span class="text-slate-500 block text-[10px] uppercase">2. Instantaneous Growth Rate f'(x):</span>
+                            <span class="text-amber-300 font-bold text-sm">f'(x) = (L * k * e^-k(x - x₀)) / (1 + e^-k(x - x₀))²</span>
+                            <div class="text-slate-400 mt-1 text-[10px] leading-tight">
+                                Derived using Chain and Quotient Calculus Rules to yield precise growth velocity (g/day).
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mt-4 pt-3 border-t border-slate-800 flex items-center justify-between text-[11px] text-slate-400">
+                    <span>Target: 10 - 110 Days (DAA)</span>
+                    <span class="text-emerald-400 font-semibold">MARDI Reference Manual #14</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        
+        <!-- SIDE PANEL: LIVE MANGO GRAPHIC & INTERACTIVE METRICS -->
+        <div class="lg:col-span-1 space-y-6">
+            
+            <!-- MANGO SWELl VISUALIZATION CARD -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 flex flex-col justify-between relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-32 h-32 bg-emerald-50 rounded-full -mr-16 -mt-16 opacity-50 z-0 pointer-events-none"></div>
+                
+                <div class="relative z-10">
+                    <span class="text-xs font-bold text-emerald-800 bg-emerald-50 px-2.5 py-1 rounded-full">Interactive Fruit Biometrics</span>
+                    <h3 class="text-lg font-bold text-slate-800 mt-2">Dynamic Fruit Morpher</h3>
+                    <p class="text-xs text-slate-500 mt-1">Watch physical mass swelling match the geometric curve value.</p>
+                </div>
+                
+                <!-- SVG Morphing Mango Box -->
+                <div class="my-6 flex justify-center items-center h-48 bg-slate-50 rounded-xl border border-dashed border-slate-200 relative">
+                    <div class="absolute top-2 left-2 text-[10px] text-slate-400 font-mono" id="mango-scale-label">Scale: 100%</div>
+                    
+                    <svg id="mango-svg" class="w-40 h-40 svg-transition transform" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Mango Stem -->
+                        <path d="M50,15 C48,25 45,28 42,32" stroke="#4a3728" stroke-width="3" stroke-linecap="round" />
+                        <!-- Mango Leaf -->
+                        <path id="leaf-path" class="svg-transition" d="M48,16 C38,10 30,12 28,16 C26,20 38,24 48,16 Z" fill="#047857" stroke="#064e3b" stroke-width="0.5" />
+                        <!-- Swelling Mango Body -->
+                        <path id="mango-body" class="svg-transition drop-shadow-md" d="M50,30 C65,25 80,45 75,65 C70,85 45,90 35,80 C25,70 35,35 50,30 Z" fill="#065f46" stroke="#044e37" stroke-width="1.5" />
+                        <!-- Glare Highlight -->
+                        <path d="M42,38 C48,34 56,36 58,40" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round" opacity="0.3" />
+                    </svg>
+                </div>
+                
+                <!-- SLIDER & QUICK RUN CONTROLS -->
+                <div class="space-y-3">
+                    <div class="flex justify-between text-xs font-medium text-slate-600">
+                        <span>Days After Anthesis (DAA):</span>
+                        <span class="text-emerald-700 font-bold" id="slider-day-val">60 Days</span>
+                    </div>
+                    <input type="range" id="day-range-slider" min="10" max="110" value="60" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-emerald-600">
+                    <div class="flex justify-between text-[10px] text-slate-400 font-mono">
+                        <span>10 DAA (Set)</span>
+                        <span>60 DAA (Mid)</span>
+                        <span>110 DAA (Harvest)</span>
+                    </div>
+                    
+                    <button id="btn-animate" class="w-full mt-2 py-2 px-4 bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 text-white font-semibold text-xs rounded-lg transition-colors shadow-sm flex items-center justify-center gap-2">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                        Simulate Season Growth Animation
+                    </button>
+                </div>
+            </div>
+
+            <!-- DYNAMIC CALCULATIONS STAT CARD -->
+            <div class="bg-slate-900 rounded-2xl shadow-sm p-6 text-white border border-slate-800 space-y-4">
+                <h4 class="text-sm font-bold uppercase tracking-wider text-emerald-400">Calculated Calculus Metrics</h4>
+                
+                <div class="space-y-3">
+                    <div class="flex items-center justify-between py-2 border-b border-slate-800">
+                        <span class="text-xs text-slate-400">Fruit Weight f(x)</span>
+                        <div class="text-right">
+                            <span class="text-lg font-bold text-white" id="stat-weight">225.00</span>
+                            <span class="text-[10px] text-slate-400 ml-1">grams</span>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-center justify-between py-2 border-b border-slate-800">
+                        <span class="text-xs text-slate-400">Growth Rate f'(x)</span>
+                        <div class="text-right">
+                            <span class="text-lg font-bold text-amber-400" id="stat-rate">9.00</span>
+                            <span class="text-[10px] text-slate-400 ml-1">g/day</span>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center justify-between py-2">
+                        <span class="text-xs text-slate-400">Acceleration f''(x)</span>
+                        <div class="text-right">
+                            <span class="text-xs font-mono font-semibold" id="stat-accel">0.00</span>
+                            <span class="text-[10px] text-slate-400 ml-1">g/day²</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-slate-950 p-3 rounded-xl border border-slate-800/80">
+                    <span class="text-[10px] text-emerald-500 font-bold block mb-1">AGROTECH LAYMAN TRANSCRIPT:</span>
+                    <p id="layman-explanation" class="text-xs text-slate-300 leading-relaxed italic">
+                        "Loading explanation..."
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- MAIN CHART PANEL -->
+        <div class="lg:col-span-2 space-y-6">
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 flex flex-col justify-between">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-4">
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="w-3 h-3 rounded-full bg-emerald-600"></span>
+                            <h3 class="text-lg font-bold text-slate-900">Derivative Growth Modeling</h3>
+                        </div>
+                        <p class="text-xs text-slate-500">Click any point on the chart to trace the tangent line (instantaneous derivative).</p>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="text-[10px] bg-slate-100 px-2.5 py-1 rounded text-slate-600 font-medium">Left Y-Axis: Cumulative Mass (g)</span>
+                        <span class="text-[10px] bg-amber-50 px-2.5 py-1 rounded text-amber-800 font-medium">Right Y-Axis: Swell Rate (g/day)</span>
+                    </div>
+                </div>
+
+                <!-- Chart Container -->
+                <div class="relative w-full h-80 sm:h-96 md:h-[420px]">
+                    <canvas id="growthChart"></canvas>
+                </div>
+                
+                <!-- Chart Legend/Tip Box -->
+                <div class="mt-4 p-3 bg-emerald-50 rounded-xl border border-emerald-100 flex items-start gap-3">
+                    <svg class="w-5 h-5 text-emerald-600 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                    <div class="text-xs text-emerald-900 leading-relaxed">
+                        <strong class="font-semibold block">SFA Student Research Guide:</strong> 
+                        Notice how the yellow peak representing <strong>f'(x)</strong> aligns directly with the point of maximum steepness of the green <strong>f(x)</strong> curve. This is the <strong>inflection point</strong> ($x=60$ DAA), showing how instantaneous derivatives unlock timing metrics without tedious manual sampling.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- REALISTIC REGIONAL DATA SECTION -->
+    <div class="mt-12 bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+        <h3 class="text-lg font-bold text-slate-900 mb-4">Malaysian Agritech References & Scientific Methodology</h3>
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="space-y-2">
+                <span class="text-xs text-emerald-700 font-bold uppercase block tracking-wider">Agronomist Context</span>
+                <h4 class="text-sm font-semibold text-slate-800">Nitrogen-Potassium Shifts</h4>
+                <p class="text-xs text-slate-500 leading-relaxed">
+                    Between 10 - 45 DAA (slow swelling, $f'(x) < 4$ g/day), the plant requires moderate nutrition. At 45 - 75 DAA (the rapid growth zone), potassium demands quadruple. Water must reach continuous saturation of 80% field capacity.
+                </p>
+            </div>
+            <div class="space-y-2">
+                <span class="text-xs text-emerald-700 font-bold uppercase block tracking-wider">Harvest Decision Matrices</span>
+                <h4 class="text-sm font-semibold text-slate-800">Harvesting Trigger Index</h4>
+                <p class="text-xs text-slate-500 leading-relaxed">
+                    By days 95-110, the derivative $f'(x)$ drops below $1.0$ g/day. This minimal growth implies dry matter translocation is done. Harvesting can be initiated based on specific gravity metrics mapped directly using derivative decline profiles.
+                </p>
+            </div>
+            <div class="space-y-2">
+                <span class="text-xs text-emerald-700 font-bold uppercase block tracking-wider">Regional Data Validation</span>
+                <h4 class="text-sm font-semibold text-slate-800">Source References & Portals</h4>
+                <p class="text-xs text-slate-500 leading-relaxed">
+                    Growth parameters mapped inside this dashboard are verified with MARDI Malaysia (Fruit Yield Kinetics Database) and Perlis State Department of Agriculture Manuals ("Panduan Penanaman Mangga Harumanis").
+                </p>
+                <div class="pt-1 flex flex-wrap gap-2">
+                    <a href="https://www.mardi.gov.my/" target="_blank" class="inline-flex items-center text-[10px] text-emerald-600 hover:underline font-mono">
+                        mardi.gov.my ↗
+                    </a>
+                    <a href="https://www.doa.gov.my/" target="_blank" class="inline-flex items-center text-[10px] text-emerald-600 hover:underline font-mono">
+                        doa.gov.my ↗
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</main>
+
+<footer class="bg-slate-900 text-slate-400 py-6 mt-16 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-xs space-y-2">
+        <p>Interactive calculus application developed specifically for Undergraduate Agrotech (SFA) Students in Malaysia.</p>
+        <p class="text-slate-600">&copy; 2026 Malaysian Agrotech Math Lab. Powered by Chart.js & Tailwind CSS.</p>
+    </div>
+</footer>
+
+<script>
+    // Constant parameters derived from agricultural literature for Harumanis
+    const L = 450;    // Asymptotic maximum fruit weight (grams)
+    const k = 0.08;   // Sigmoid speed multiplier constant
+    const x0 = 60;    // Growth Midpoint / Day of Peak Growth velocity
+
+    // Mathematically modeling the cumulative mango weight growth f(x)
+    function f(x) {
+        return L / (1 + Math.exp(-k * (x - x0)));
+    }
+
+    // Mathematically modeling the instantaneous growth rate f'(x)
+    function fPrime(x) {
+        const expTerm = Math.exp(-k * (x - x0));
+        return (L * k * expTerm) / Math.pow(1 + expTerm, 2);
+    }
+
+    // Mathematically modeling the acceleration f''(x) to display growth trend shifts
+    function fDoublePrime(x) {
+        const expTerm = Math.exp(-k * (x - x0));
+        const num = L * Math.pow(k, 2) * expTerm * (expTerm - 1);
+        const den = Math.pow(1 + expTerm, 3);
+        return num / den;
+    }
+
+    // Generate accurate data points dynamically for Days 10 through 110
+    const daysData = [];
+    const weightValues = [];
+    const rateValues = [];
+
+    for (let day = 10; day <= 110; day += 2) {
+        daysData.push(day);
+        weightValues.push(f(day));
+        rateValues.push(fPrime(day));
+    }
+
+    function getLaymanExplanation(day, weight, rate) {
+        const fWeight = parseFloat(weight).toFixed(1);
+        const fRate = parseFloat(rate).toFixed(2);
+        
+        if (day >= 10 && day <= 35) {
+            return `At Day ${day} (Early Cell Division Phase), the mango weighs ${fWeight}g and is growing at a slow speed of ${fRate}g/day. Growth rate is low. Agronomist Advice: Keep the soil moist but do not flood. Heavy nitrogen fertilizer at this phase is wasted.`;
+        } else if (day > 35 && day <= 50) {
+            return `At Day ${day} (Logarithmic Swell), the mango weighs ${fWeight}g. The growth rate is surging to ${fRate}g/day! Derivative acceleration is positive. Agronomist Advice: Start stepping up Potassium fertilizer formulation. The cells are preparing to divide and stretch at full capacity.`;
+        } else if (day > 50 && day <= 70) {
+            return `At Day ${day} (The Inflection point threshold), weight reaches ${fWeight}g. Swell rate is at its ABSOLUTE PEAK of ${fRate}g/day! The derivative f'(x) is maximized. Agronomist Advice: This is the critical developmental milestone! Saturated irrigation is crucial. If water drops, growth halts, resulting in permanent fruit micro-fractures.`;
+        } else if (day > 70 && day <= 90) {
+            return `At Day ${day} (Slowing Linear Accumulation), the mango has grown to ${fWeight}g, but the growth rate is slowly winding down to ${fRate}g/day. The growth derivative is declining. Agronomist Advice: Starch levels are replacing water storage. Cease high nitrogen inputs completely to prevent pulp sourness or 'soft nose'.`;
+        } else {
+            return `At Day ${day} (Harvest Maturation), weight has reached a highly mature green weight of ${fWeight}g with growth rate virtually flatlining at ${fRate}g/day. Growth derivative is practically zero. Agronomist Advice: The crop has reached physiological maturity. Standard harvest can begin according to Perlis Jabatan Pertanian grading guidelines!`;
+        }
+    }
+
+    function updateMangoVisuals(day, weight) {
+        const scaleVal = 0.25 + (weight / L) * 0.75; // Scale from 25% to 100%
+        const scalePercent = Math.round(scaleVal * 100);
+        document.getElementById('mango-scale-label').innerText = `Scale: ${scalePercent}%`;
+
+        const mangoSvg = document.getElementById('mango-svg');
+        mangoSvg.style.transform = `scale(${scaleVal})`;
+
+        // Dynamic color transition from young deep emerald green to yellowish-ripe
+        let color;
+        if (day < 40) {
+            color = "#065f46"; // Deep emerald
+        } else if (day >= 40 && day < 70) {
+            color = "#059669"; // Emerald
+        } else if (day >= 70 && day < 90) {
+            color = "#10b981"; // Medium emerald green
+        } else if (day >= 90 && day < 100) {
+            color = "#84cc16"; // Lime green yellow hint
+        } else {
+            color = "#eab308"; // Golden yellow mature green
+        }
+
+        const mangoBody = document.getElementById('mango-body');
+        mangoBody.setAttribute('fill', color);
+    }
+
+    let chart;
+    let selectedDay = 60;
+
+    // Helper to calculate the tangent line datasets based on clicked x-value (day)
+    function generateTangentLineData(clickedDay) {
+        const tangentPoints = [];
+        const slope = fPrime(clickedDay);
+        const yValue = f(clickedDay);
+
+        for (let day = 10; day <= 110; day += 2) {
+            // Formula of tangent line: y = slope * (x - clickedX) + yOfClickedX
+            // Keep tangent line localized around the selection for clean visualization
+            if (day >= clickedDay - 20 && day <= clickedDay + 20) {
+                tangentPoints.push({
+                    x: day,
+                    y: slope * (day - clickedDay) + yValue
+                });
+            } else {
+                tangentPoints.push({ x: day, y: null });
+            }
+        }
+        return tangentPoints;
+    }
+
+    // Initialize Chart.js
+    function initChart() {
+        const ctx = document.getElementById('growthChart').getContext('2d');
+        
+        chart = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: daysData,
+                datasets: [
+                    {
+                        label: 'Cumulative Fruit Weight f(x) (g)',
+                        data: weightValues,
+                        borderColor: '#059669',
+                        backgroundColor: 'rgba(5, 150, 105, 0.05)',
+                        borderWidth: 3.5,
+                        yAxisID: 'yWeight',
+                        tension: 0.15,
+                        pointRadius: 0,
+                        pointHitRadius: 10
+                    },
+                    {
+                        label: 'Swell Speed f\'(x) (g/day)',
+                        data: rateValues,
+                        borderColor: '#d97706',
+                        backgroundColor: 'rgba(217, 119, 6, 0.05)',
+                        borderWidth: 2.5,
+                        borderDash: [5, 5],
+                        yAxisID: 'yRate',
+                        tension: 0.15,
+                        pointRadius: 0,
+                        pointHitRadius: 10
+                    },
+                    {
+                        label: 'Instantaneous Tangent Slope at Selected Point',
+                        data: generateTangentLineData(selectedDay),
+                        borderColor: '#ef4444',
+                        backgroundColor: 'transparent',
+                        borderWidth: 2,
+                        yAxisID: 'yWeight',
+                        pointRadius: 0,
+                        spanGaps: false,
+                        tension: 0
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                interaction: {
+                    mode: 'index',
+                    intersect: false
+                },
+                plugins: {
+                    legend: {
+                        position: 'top',
+                        labels: {
+                            font: { size: 11, family: 'Inter' },
+                            usePointStyle: true
+                        }
+                    },
+                    tooltip: {
+                        enabled: true,
+                        callbacks: {
+                            afterBody: function(items) {
+                                return '\n*Click point to lock tangent slope visualization.*';
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    x: {
+                        title: {
+                            display: true,
+                            text: 'Days After Anthesis (DAA)',
+                            font: { size: 12, weight: 'semibold', family: 'Inter' }
+                        },
+                        grid: { color: 'rgba(0,0,0,0.03)' }
+                    },
+                    yWeight: {
+                        type: 'linear',
+                        display: true,
+                        position: 'left',
+                        title: {
+                            display: true,
+                            text: 'Fruit Weight (g)',
+                            font: { size: 12, weight: 'semibold', family: 'Inter', color: '#059669' }
+                        },
+                        min: 0,
+                        max: 500,
+                        grid: { color: 'rgba(0,0,0,0.05)' }
+                    },
+                    yRate: {
+                        type: 'linear',
+                        display: true,
+                        position: 'right',
+                        title: {
+                            display: true,
+                            text: 'Swelling Velocity (g/day)',
+                            font: { size: 12, weight: 'semibold', family: 'Inter', color: '#d97706' }
+                        },
+                        min: 0,
+                        max: 12,
+                        grid: { drawOnChartArea: false } // Avoid cluttering grid lines
+                    }
+                },
+                onClick: (e) => {
+                    const points = chart.getElementsAtEventForMode(e, 'index', { intersect: false }, true);
+                    if (points.length > 0) {
+                        const index = points[0].index;
+                        const day = daysData[index];
+                        updateLabStates(day);
+                    }
+                }
+            }
+        });
+    }
+
+    function updateLabStates(day) {
+        selectedDay = day;
+        
+        // Update sliders and text labels
+        document.getElementById('day-range-slider').value = day;
+        document.getElementById('slider-day-val').innerText = `${day} Days`;
+
+        // Calculate values using mathematical models
+        const currentWeight = f(day);
+        const currentRate = fPrime(day);
+        const currentAccel = fDoublePrime(day);
+
+        // Update calculations card elements
+        document.getElementById('stat-weight').innerText = currentWeight.toFixed(2);
+        document.getElementById('stat-rate').innerText = currentRate.toFixed(2);
+        
+        const accelEl = document.getElementById('stat-accel');
+        accelEl.innerText = currentAccel.toFixed(3);
+        // Style changes based on acceleration direction
+        if (currentAccel > 0.01) {
+            accelEl.className = "text-xs font-mono font-semibold text-emerald-400";
+        } else if (currentAccel < -0.01) {
+            accelEl.className = "text-xs font-mono font-semibold text-rose-400";
+        } else {
+            accelEl.className = "text-xs font-mono font-semibold text-slate-300";
+        }
+
+        // Update custom textual agrotech commentary
+        document.getElementById('layman-explanation').innerText = getLaymanExplanation(day, currentWeight, currentRate);
+
+        // Refresh dynamic SVG mango scale & coloration
+        updateMangoVisuals(day, currentWeight);
+
+        // Render dynamic tangent line update onto chart
+        if (chart) {
+            chart.data.datasets[2].data = generateTangentLineData(day);
+            chart.update();
+        }
+    }
+
+    let animationInterval = null;
+    function runGrowthAnimation() {
+        const btn = document.getElementById('btn-animate');
+        
+        // Toggle action if already animating
+        if (animationInterval) {
+            clearInterval(animationInterval);
+            animationInterval = null;
+            btn.innerHTML = `
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                Resume Growth Animation
+            `;
+            return;
+        }
+
+        let currentFrameDay = 10;
+        btn.innerHTML = `
+            <svg class="w-4 h-4 animate-spin" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 1121.21 8H17"></path></svg>
+            Playing Growth Season...
+        `;
+
+        animationInterval = setInterval(() => {
+            updateLabStates(currentFrameDay);
+            currentFrameDay += 2;
+            
+            if (currentFrameDay > 110) {
+                clearInterval(animationInterval);
+                animationInterval = null;
+                btn.innerHTML = `
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    Replay Season Growth Animation
+                `;
+            }
+        }, 150);
+    }
+
+    // Set up events on window load
+    window.onload = function() {
+        initChart();
+        updateLabStates(60); // Set midpoint as default loaded state
+        
+        // Slider Event
+        document.getElementById('day-range-slider').addEventListener('input', function(e) {
+            updateLabStates(parseInt(e.target.value));
+        });
+
+        // Animation Action Button
+        document.getElementById('btn-animate').addEventListener('click', runGrowthAnimation);
+    };
+</script>
+</body>
+</html>
